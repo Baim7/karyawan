@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Registrasi Karyawan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Data Karyawan Perusahaan</h1>
+    <button id="btnAdd">+ Tambah Karyawan</button>
+</header>
+
+<main id="employeeContainer">
+    <!-- List karyawan per divisi di-generate JS -->
+</main>
+
+<!-- MODAL DETAIL -->
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="detailContent"></div>
+        <div class="modal-actions">
+            <button id="editBtn">Edit</button>
+            <button id="deleteBtn">Hapus</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FORM -->
+<div class="modal" id="formModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="formTitle">Form Registrasi Karyawan</h2>
+
+        <form id="employeeForm">
+            <label>Upload Foto Karyawan</label>
+            <input type="file" id="photo" accept=".jpg,.jpeg,.png">
+
+            <input type="text" id="firstName" placeholder="First Name" required>
+            <input type="text" id="lastName" placeholder="Last Name" required>
+            <input type="text" id="employeeId" maxlength="" placeholder="ID Karyawan" required>
+
+            <select id="division" required>
+                <option value="">Pilih Divisi</option>
+                <option>Teknisi</option>
+                <option>Operational</option>
+                <option>Office</option>
+                <option>Marketing</option>
+                <option>HRD</option>
+                <option>Security</option>
+                <option>Cleaning Service</option>
+            </select>
+
+            <select id="position" required>
+                <option value="">Pilih Jabatan</option>
+                <option>Kontrak</option>
+                <option>Karyawan</option>
+                <option>SPV</option>
+                <option>Manager</option>
+                <option>Head Office</option>
+            </select>
+
+            <select id="shift" required>
+                <option value="">Pilih Shift</option>
+                <option>Reguler</option>
+                <option>Pagi</option>
+                <option>Malam</option>
+            </select>
+
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="tel" id="phone" placeholder="No HP" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
