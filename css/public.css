@@ -1,0 +1,137 @@
+/* --- GLOBAL --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #f9f9f9; color: #333; line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.text-center { text-align: center; }
+.bg-light { background: #fff; }
+
+/* --- NAVBAR --- */
+nav { background: #2c3e50; padding: 15px 0; color: white; position: sticky; top: 0; z-index: 100; }
+.nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 800; letter-spacing: 2px; }
+.menu { display: flex; list-style: none; gap: 20px; align-items: center; }
+.menu a { text-decoration: none; color: #ccc; font-weight: 500; transition: 0.3s; }
+.menu a:hover, .menu a.active { color: white; }
+.btn-login { border: 1px solid white; padding: 6px 15px; border-radius: 4px; }
+
+/* --- HERO & HEADER --- */
+.hero { background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('../assets/bg-tech.jpg'); background-size: cover; color: white; padding: 100px 20px; text-align: center; }
+.hero h1 { font-size: 3rem; margin-bottom: 10px; }
+.btn-cta { display: inline-block; background: #3498db; color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; margin-top: 20px; font-weight: bold; }
+.page-header { background: #2c3e50; color: white; text-align: center; padding: 60px 20px; }
+/* --- HERO CAROUSEL SECTION --- */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Full layar */
+    width: 100%;
+    overflow: hidden; /* Mencegah scrollbar jika gambar kegedean */
+    display: flex;
+    align-items: center; /* Teks rata tengah vertikal */
+    justify-content: center; /* Teks rata tengah horizontal */
+    color: white;
+    text-align: center;
+}
+
+/* Container Slider */
+.hero-slider, .slide, .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+}
+
+/* Style Gambar Slide */
+.slide {
+    background-size: cover;
+    background-position: center;
+    opacity: 0; /* Default sembunyi */
+    transition: opacity 1.5s ease-in-out; /* Efek transisi halus */
+    z-index: 0;
+}
+
+/* Slide yang Aktif (Muncul) */
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Efek Zoom Sedikit (Optional - Biar makin cinematic) */
+.slide.active {
+    animation: zoomEffect 6s infinite alternate;
+}
+
+@keyframes zoomEffect {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Lapisan Gelap di atas gambar */
+.overlay {
+    background: rgba(15, 23, 42, 0.6); /* Warna Navy transparan */
+    z-index: 2;
+}
+
+/* Konten Teks */
+.hero-content {
+    position: relative;
+    z-index: 3; /* Paling atas */
+    padding: 0 20px;
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.hero-section.hero-small {
+    height: 50vh; /* Setengah layar saja */
+    min-height: 400px; /* Minimal tinggi agar tidak gepeng di HP */
+}
+
+/* Sesuaikan ukuran font untuk header kecil */
+.hero-small .hero-content h1 {
+    font-size: 3rem;
+}
+
+/* Responsive Font */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+}
+
+/* --- SECTIONS & CARDS --- */
+.section { padding: 60px 0; }
+.section-title { font-size: 2rem; color: #2c3e50; margin-bottom: 30px; text-align: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+/* --- ABOUT PAGE (TEAM) --- */
+.about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+.team-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: 0.3s; }
+.team-card:hover { transform: translateY(-5px); }
+.team-img { height: 250px; width: 100%; object-fit: cover; }
+.team-info { padding: 20px; }
+.team-info h3 { color: #2c3e50; font-size: 18px; margin-bottom: 5px; }
+.team-info span { color: #3498db; font-size: 13px; font-weight: bold; text-transform: uppercase; }
+
+/* --- CONTACT PAGE --- */
+.contact-wrapper { display: grid; grid-template-columns: 1fr 2fr; gap: 50px; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+.info-item { margin-top: 20px; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; background: #f8f9fa; }
+.btn-submit { background: #2c3e50; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; }
+.btn-submit:hover { background: #3498db; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-content, .contact-wrapper { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+}

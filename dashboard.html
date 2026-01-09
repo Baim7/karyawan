@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Registrasi Karyawan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+
+<header>
+    <h1>BVII <span style="color: #007bff;">CORP</span></h1>
+    <div class="header-actions">
+        <span class="separator">|</span>
+
+        <button id="btnChangePass" style="background:#f39c12;">Ganti Pass</button>
+        <button id="btnLogout" style="background:#e74c3c;">Logout</button>
+    </div>
+</header>
+<div class="header-actions">
+    <button id="btnAdd">+ Tambah Karyawan</button>
+
+    <div class="dropdown">
+    <button onclick="toggleDropdown()" class="btn-export">
+        Export Data
+    </button>
+    <div id="myDropdown" class="dropdown-content">
+        <a href="api/export_excel.php" target="_blank" class="dropdown-item">
+            Download Excel (.xls)
+        </a>
+        <a href="#" onclick="window.print(); return false;" class="dropdown-item">
+            Print / Save PDF
+        </a>
+    </div>
+</div>
+</div>
+
+<main id="employeeContainer">
+    
+    <!-- List karyawan per divisi di-generate JS -->
+</main>
+
+<!-- MODAL DETAIL -->
+<div id="toastBox"></div>
+
+<div class="modal" id="detailModal">
+    <div class="modal-content modal-large">
+        <span class="close">&times;</span>
+        <h2 style="margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px;">Detail Karyawan</h2>
+        <div id="detailContent" class="form-grid">
+            </div>
+        <div class="modal-actions right-align">
+            <button id="deleteBtn" class="btn-danger">Hapus</button>
+            <button id="editBtn" class="btn-primary">Edit Data</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FORM -->
+<div class="modal" id="formModal">
+    <div class="modal-content modal-large">
+        <span class="close">&times;</span>
+        <h2 id="formTitle">Form Registrasi</h2>
+
+        <form id="employeeForm" enctype="multipart/form-data">
+            <div class="form-grid">
+                
+                <div class="form-left">
+                    <div class="img-preview-box">
+                        <img src="assets/default-user.jpg" id="imgPreview" alt="Preview Foto">
+                    </div>
+                    <label for="photo" class="custom-file-upload">
+                        Upload Foto Baru
+                    </label>
+                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png">
+                    <p class="small-note">Maksimal 2MB (JPG/PNG)</p>
+                </div>
+
+                <div class="form-right">
+                    <div class="input-group-row">
+                        <div class="input-box">
+                            <label>Nama Depan</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="input-box">
+                            <label>Nama Belakang</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>ID Karyawan</label>
+                        <input type="text" id="employee_id" name="employee_id" required>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-box">
+                            <label>Divisi</label>
+                            <select id="division" name="division" required>
+                                <option value="">Pilih Divisi</option>
+                                <option value="Teknisi">Teknisi</option>
+                                <option value="Operational">Operational</option>
+                                <option value="Office">Office</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="HRD">HRD</option>
+                                <option value="Security">Security</option>
+                                <option value="Cleaning Service">Cleaning Service</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label>Jabatan</label>
+                            <select id="position" name="position" required>
+                                <option value="">Pilih Jabatan</option>
+                                <option value="Kontrak">Kontrak</option>
+                                <option value="Karyawan">Karyawan</option>
+                                <option value="SPV">SPV</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Head Office">Head Office</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-box">
+                            <label>Shift</label>
+                            <select id="shift" name="shift" required>
+                                <option value="">Pilih Shift</option>
+                                <option value="Reguler">Reguler</option>
+                                <option value="Pagi">Pagi</option>
+                                <option value="Malam">Malam</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label>No HP</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Simpan Data</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL GANTI PASSWORD -->
+<div class="modal" id="passwordModal">
+    <div class="modal-content" style="max-width: 400px; padding: 30px; border-radius: 10px;">
+        <span class="close pass-close">&times;</span>
+        <h2 style="margin-bottom: 20px;">Ganti Password</h2>
+
+        <form id="passwordForm">
+            <div class="input-box" style="margin-bottom: 15px;">
+                <label>Password Lama</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="oldPass" name="old_password" required placeholder="Password saat ini">
+                    <span class="toggle-pass" onclick="togglePassword('oldPass', this)">👁️</span>
+                </div>
+            </div>
+            
+            <div class="input-box" style="margin-bottom: 15px;">
+                <label>Password Baru</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="newPass" name="new_password" required placeholder="Password baru">
+                    <span class="toggle-pass" onclick="togglePassword('newPass', this)">👁️</span>
+                </div>
+            </div>
+
+            <div class="input-box" style="margin-bottom: 20px;">
+                <label>Konfirmasi Password Baru</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="confirmPass" name="confirm_password" required placeholder="Ulangi password baru">
+                    <span class="toggle-pass" onclick="togglePassword('confirmPass', this)">👁️</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" style="background: #f39c12; width: 100%;">Ubah Password</button>
+        </form>
+    </div>
+</div>
+
+<!-- <div class="list-header">
+    <div>Nama</div>
+    <div>Jabatan</div>
+    <div>Tanggal Masuk</div>
+</div> -->
+
+<script src="js/script.js"></script>
+</body>
+</html>

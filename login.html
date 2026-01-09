@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Karyawan</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2c3e50;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 { color: #2c3e50; margin-bottom: 5px; }
+        .login-card p { color: #95a5a6; margin-bottom: 30px; font-size: 14px; }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; font-size: 12px; font-weight: bold; color: #7f8c8d; margin-bottom: 8px; }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #3498db; outline: none; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background: #2980b9; }
+
+        .error-msg {
+            background: #fee; color: #e74c3c; padding: 10px;
+            border-radius: 5px; font-size: 13px; margin-bottom: 20px;
+            display: none; /* Sembunyi default */
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Selamat Datang</h2>
+    <p>Silakan login untuk mengakses dashboard</p>
+
+    <div id="errorBox" class="error-msg"></div>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+        </div>
+        <button type="submit">LOGIN</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+
+        fetch('api/login.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.status) {
+                // Simpan "token" sederhana di localStorage agar browser ingat user sudah login
+                localStorage.setItem('isLoggedIn', 'true'); 
+                window.location.href = 'dashboard.html'; // Pindah ke Dashboard
+            } else {
+                const errBox = document.getElementById("errorBox");
+                errBox.style.display = 'block';
+                errBox.innerText = res.message;
+            }
+        })
+        .catch(err => console.error(err));
+    });
+</script>
+
+</body>
+</html>

@@ -2,81 +2,67 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Sistem Registrasi Karyawan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BVII Corp - Future Technology</title>
+    <link rel="stylesheet" href="css/public.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
-    <h1>Data Karyawan Perusahaan</h1>
-    <button id="btnAdd">+ Tambah Karyawan</button>
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo">BVII <span style="color: #007bff;">CORP</span></div>
+            <ul class="menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<header class="hero-section">
+    
+    <div class="hero-slider">
+        <div class="slide active" style="background-image: url('assets/bg1.jpg');"></div>
+        <div class="slide" style="background-image: url('assets/bg2.jpg');"></div>
+        <div class="slide" style="background-image: url('assets/bg3.jpg');"></div>
+        
+        <div class="overlay"></div>
+    </div>
+
+    <div class="hero-content">
+        <h1>Inovasi Tanpa Batas</h1>
+        <p>BVII hadir sebagai mitra strategis transformasi digital perusahaan Anda. Membangun infrastruktur masa depan yang kokoh, aman, dan efisien.</p>
+        <a href="about.html" class="btn-cta">Pelajari Kami</a>
+    </div>
+
 </header>
 
-<main id="employeeContainer">
-    <!-- List karyawan per divisi di-generate JS -->
-</main>
-
-<!-- MODAL DETAIL -->
-<div class="modal" id="detailModal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <div id="detailContent"></div>
-        <div class="modal-actions">
-            <button id="editBtn">Edit</button>
-            <button id="deleteBtn">Hapus</button>
+    <section class="section">
+        <div class="container text-center">
+            <h2 class="section-title">Kenapa BVII?</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🚀 High Performance</h3>
+                    <p>Infrastruktur server dengan performa tinggi untuk menjamin kelancaran bisnis.</p>
+                </div>
+                <div class="card">
+                    <h3>🔒 Cyber Security</h3>
+                    <p>Proteksi data tingkat lanjut menjaga aset digital Anda dari ancaman siber.</p>
+                </div>
+                <div class="card">
+                    <h3>☁️ Cloud Integration</h3>
+                    <p>Solusi komputasi awan yang fleksibel dan dapat diandalkan 24/7.</p>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
+    </section>
 
-<!-- MODAL FORM -->
-<div class="modal" id="formModal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <h2 id="formTitle">Form Registrasi Karyawan</h2>
-
-        <form id="employeeForm">
-            <label>Upload Foto Karyawan</label>
-            <input type="file" id="photo" accept=".jpg,.jpeg,.png">
-
-            <input type="text" id="firstName" placeholder="First Name" required>
-            <input type="text" id="lastName" placeholder="Last Name" required>
-            <input type="text" id="employeeId" maxlength="" placeholder="ID Karyawan" required>
-
-            <select id="division" required>
-                <option value="">Pilih Divisi</option>
-                <option>Teknisi</option>
-                <option>Operational</option>
-                <option>Office</option>
-                <option>Marketing</option>
-                <option>HRD</option>
-                <option>Security</option>
-                <option>Cleaning Service</option>
-            </select>
-
-            <select id="position" required>
-                <option value="">Pilih Jabatan</option>
-                <option>Kontrak</option>
-                <option>Karyawan</option>
-                <option>SPV</option>
-                <option>Manager</option>
-                <option>Head Office</option>
-            </select>
-
-            <select id="shift" required>
-                <option value="">Pilih Shift</option>
-                <option>Reguler</option>
-                <option>Pagi</option>
-                <option>Malam</option>
-            </select>
-
-            <input type="email" id="email" placeholder="Email" required>
-            <input type="tel" id="phone" placeholder="No HP" required>
-
-            <button type="submit">Submit</button>
-        </form>
-    </div>
-</div>
-
-<script src="js/script.js"></script>
+    <footer>
+        <p>&copy; 2026 PT BVII Corporation. All Rights Reserved.</p>
+    </footer>
+    <script src="js/public.js"></script>
+    <script src="js/script.js"></script>
 </body>
-</html>
+    </html>

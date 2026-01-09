@@ -16,35 +16,187 @@ header {
     justify-content: space-between;
     align-items: center;
 }
+.header-actions {
+    background: inherit;
+    color: #333;
+    padding: 20px 20px 10px;
+    display: flex;
+    margin: 0 17px;
+    justify-content: space-between;
+    align-items: center;
+}
 
+.header-actions button {
+    background: #1abc9c;
+    border: none;
+    padding: 14px 10px;
+    cursor: pointer;
+    color: #f5f5f5;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+.header-actions button:hover {
+    background: #16a085;
+}
 header button {
     background: #1abc9c;
     border: none;
-    padding: 8px 14px;
+    padding: 14px 12px;
     cursor: pointer;
-    color: white;
-    border-radius: 5px;
+    color: #f5f5f5;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+header button:hover {
+    background: #16a085;
 }
 
 main {
     padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .division {
-    margin-bottom: 30px;
+    margin-bottom: 40px;
 }
 
 .division h2 {
     border-left: 5px solid #3498db;
-    padding-left: 10px;
+    padding-left: 15px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .employee-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+    flex-direction: column; /* Menyusun ke bawah (Vertikal) */
+    gap: 1px; /* Jarak antar baris */
 }
 
+/* .employee-row {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent; 
+} */
+
+/* .employee-row:hover {
+    transform: translateX(5px); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-left: 4px solid #3498db;
+}
+
+.employee-row img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+
+    margin-right: 15px;
+    border: 2px solid #ecf0f1;
+}
+
+.emp-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    flex: 1;
+}
+
+.emp-pos {
+    margin-left: auto;
+
+    font-size: 12px;
+    background: #e8f6f3;
+    color: #1abc9c;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    margin-left: 15px;
+} */
+
+.list-header, .employee-row {
+    display: grid;
+    grid-template-columns: 3fr 1.5fr 1fr; 
+    align-items: center;
+    padding: 12px 20px;
+    gap: 15px; /* Jarak antar kolom */
+}
+
+.list-header {
+    font-size: 12px;
+    font-weight: bold;
+    color: #95a5a6; /* Warna abu-abu ala spotify */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #ecf0f1;
+    margin-bottom: 5px;
+}
+
+.employee-row {
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out; /* Animasi halus */
+    border-bottom: 1px solid transparent;
+}
+
+/* EFEK HOVER (MEMBESAR 2-4%) */
+.employee-row:hover {
+    transform: scale(1.02); /* Membesar 2% */
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* Bayangan biar makin "pop up" */
+    z-index: 10; /* Agar melayang di atas baris lain */
+    border-left: 4px solid #3498db; /* Aksen warna di kiri */
+}
+
+/* --- KOLOM 1: INFO UTAMA (Foto + Nama) --- */
+.emp-info {
+    display: flex;
+    align-items: center;
+}
+
+.emp-info img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 5px; /* Sedikit kotak biar modern, mau bulat ganti 50% */
+    margin-right: 15px;
+}
+
+.emp-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.emp-pos {
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+.emp-date {
+    font-size: 12px;
+    color: #95a5a6;
+    text-align: right; /* Rata kanan */
+}
+/* 
 .employee-card {
     width: 120px;
     background: white;
@@ -63,7 +215,7 @@ main {
 .employee-card p {
     margin: 5px 0 0;
     font-size: 14px;
-}
+} */
 
 /* MODAL */
 .modal {
@@ -71,13 +223,20 @@ main {
     position: fixed;
     inset: 0;
     background: rgba(0,0,0,0.5);
+    z-index: 1000;
+
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    padding: 20px 0;
 }
 
 .modal-content {
     background: white;
     width: 90%;
-    max-width: 400px;
-    margin: 60px auto;
+    /* max-width: 400px; */
+    margin: 20px auto;
     padding: 20px;
     border-radius: 10px;
     position: relative;
@@ -125,4 +284,296 @@ form button {
     border-radius: 50%;
     border: 2px solid #3498db;
 }
-/*  */
+
+
+/* --- MODAL BARU (LEBAR & GRID) --- */
+.modal-content.modal-large {
+    max-width: 800px; /* Lebih lebar untuk 2 kolom */
+    border-radius: 12px;
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    /* Saat di HP, ubah Grid jadi 1 kolom tumpuk ke bawah */
+    .form-grid {
+        display: flex;       /* Ganti grid jadi flex column biar lebih aman */
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Hilangkan garis batas kanan di kolom foto */
+    .form-left {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+        margin-bottom: 10px;
+    }
+
+    /* Input group (seperti Nama Depan/Belakang) juga ditumpuk */
+    .input-group-row {
+        grid-template-columns: 1fr; /* Jadi 1 kolom */
+        display: grid;
+        gap: 15px;
+    }
+    
+    /* Perkecil padding modal di HP biar lebih lega */
+    .modal-content.modal-large {
+        padding: 20px;
+        width: 95%; /* Hampir full width */
+        margin: 10px auto; /* Margin tipis */
+    }
+}
+
+/* Layout 2 Kolom */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Kiri 1 bagian, Kanan 2 bagian */
+    gap: 30px;
+}
+
+/* KOLOM KIRI (FOTO) */
+.form-left {
+    text-align: center;
+    border-right: 1px solid #eee;
+    padding-right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.img-preview-box img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ecf0f1;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Sembunyikan input file asli */
+input[type="file"] {
+    display: none;
+}
+
+/* Tombol Upload Custom */
+.custom-file-upload {
+    background: #e74c3c; /* Merah sesuai referensi (atau ganti biru) */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.custom-file-upload:hover { background: #c0392b; }
+
+.small-note { font-size: 11px; color: #95a5a6; margin-top: 10px; }
+
+
+/* KOLOM KANAN (INPUT) */
+.form-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Input berdampingan */
+    gap: 15px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    font-size: 12px;
+    color: #7f8c8d;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Styling Input Field Modern */
+.input-box input, .input-box select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fafafa;
+    transition: 0.3s;
+}
+
+.input-box input:focus, .input-box select:focus {
+    border-color: #3498db;
+    background: white;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+}
+
+/* TOMBOL AKSI */
+.btn-submit {
+    margin-top: 10px;
+    padding: 12px;
+    background: #e74c3c; /* Merah tombol update info */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-submit:hover { background: #c0392b; }
+
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;}
+.btn-primary { background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;}
+.btn-danger { background: white; color: #e74c3c; border: 1px solid #e74c3c; padding: 10px 20px; border-radius: 6px; cursor: pointer;}
+.btn-danger:hover { background: #fee; }
+
+/* --- RESPONSIF (HP) --- */
+@media (max-width: 600px) {
+    .form-grid, .input-group-row { grid-template-columns: 1fr; }
+    .form-left { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+}
+
+/* --- TOAST NOTIFICATION (POPUP KEREN) --- */
+#toastBox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    width: 350px;
+    padding: 15px;
+    background: white;
+    border-left: 5px solid;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    transform: translateX(100%); /* Sembunyi di kanan */
+    animation: slideIn 0.5s forwards, fadeOut 0.5s forwards 3s; /* Masuk lalu hilang */
+}
+
+.toast.success { border-color: #2ecc71; }
+.toast.error { border-color: #e74c3c; }
+
+.toast i { font-size: 20px; margin-right: 15px; }
+.toast.success i { color: #2ecc71; }
+.toast.error i { color: #e74c3c; }
+
+@keyframes slideIn { to { transform: translateX(0); } }
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+/* --- WRAPPER INPUT PASSWORD --- */
+.pass-wrapper {
+    position: relative; /* Wajib agar ikon bisa absolute didalamnya */
+    width: 100%;
+}
+
+/* Beri ruang di kanan input agar teks tidak menabrak ikon */
+.pass-wrapper input {
+    width: 100%;
+    padding-right: 40px !important; 
+}
+
+/* --- TOMBOL INTIP (MATA) --- */
+.toggle-pass {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%); /* Trik agar pas ditengah vertikal */
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.6;
+    user-select: none; /* Agar ikon tidak terblok saat diklik */
+    transition: 0.2s;
+}
+
+.toggle-pass:hover {
+    opacity: 1;
+}
+
+/* --- STYLING DROPDOWN MENU --- */
+
+/* Wadah Utama Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Tombol Utama Export */
+.btn-export {
+    background-color: #27ae60; /* Hijau Excel */
+    color: white;
+    padding: 8px 15px;
+    font-size: 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-export:hover {
+    background-color: #219150;
+}
+
+/* Isi Dropdown (Sembunyi by default) */
+.dropdown-content {
+    display: none; /* Sembunyi */
+    position: absolute;
+    right: 0; /* Agar menu rata kanan dengan tombol */
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    z-index: 100;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+/* Link didalam dropdown */
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    text-align: left;
+    transition: 0.2s;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+    color: #3498db;
+}
+
+/* Class untuk Memunculkan Menu (Dipanggil JS) */
+.show {
+    display: block;
+}
+
+/* --- UPDATE MODE PRINT (Agar tombol dropdown hilang saat diprint) --- */
+@media print {
+    /* Tambahkan .dropdown ke daftar yang disembunyikan */
+    header button, 
+    header a, 
+    .separator,
+    #btnAdd,
+    .modal,
+    #toastBox,
+    .dropdown { /* <--- TAMBAHAN PENTING */
+        display: none !important;
+    }
+}
